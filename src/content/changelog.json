@@ -40,6 +40,16 @@
         "description": "Prueba gratuita de 24 h de la analítica y el buscador viendo anuncios. Copia de seguridad mensual con fotos para usuarios gratuitos y aviso cuando toca hacer copia. Copias y restauraciones más fiables, sin pérdida de fotos."
     },
     {
+        "version": "v1.3.1",
+        "date": "4 Dic 2026",
+        "description": "El calendario de uso y los selectores de fecha, en castellano. Al actualizar, la app muestra sus novedades y, si no has hecho una copia desde la 1.3, te recomienda hacerla. Anuncios adaptados al ancho de la pantalla."
+    },
+    {
+        "version": "v1.3.2",
+        "date": "(Próximamente)",
+        "description": "Elige la moneda de los importes, con las de Latinoamérica. Exportación de toda la colección a CSV, lista para volver a importarla."
+    },
+    {
         "version": "v1.4",
         "date": "(Próximamente)",
         "description": "Rediseño de la función de cronometría."

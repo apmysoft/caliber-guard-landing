@@ -15,7 +15,7 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
 ## Contenido
 
 - [x] R-4 Registro de cambios al día con la app publicada
-  Añadida la 1.3 (prueba de 24 h con anuncios, copia mensual gratuita y copias más fiables); el rediseño de la cronometría pasa a la 1.4.
+  Al día con la 1.3.1 (calendario en castellano, novedades al actualizar y aviso de copia nueva); la 1.3.2 y la 1.4 aparecen como próximas.
 - [x] R-5 Actualizar las tarjetas de planes con las novedades de la 1.3
   Las tarjetas y la insignia de copias cuentan la copia mensual gratis y la prueba de 24 h; Premium, las copias ilimitadas; y «Próximamente» sigue la hoja de ruta de la app.
 - [x] R-6 Integrar hilo HdR
