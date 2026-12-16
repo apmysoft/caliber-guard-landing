@@ -72,6 +72,9 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
   Responder como autor en los hilos donde se pregunta por apps para la colección, respetando las normas del foro sobre autopromoción. Es el mayor foro de relojería en español y sus hilos siguen atrayendo lectores desde Google.
 - [ ] R-29 Segunda ronda de canales y podcasts con la 1.4
   Cuando salga la cronometría por posiciones, contactar con Horas y Minutos, El Relojero Aficionado y los podcasts El Podcast de Klokker y Tiempo y Estilo, con lo aprendido en la primera ronda.
+- [ ] R-30 Lista de aviso de iPhone en Contact Hub en lugar de MailerLite
+  El formulario «Avísame si sale para iPhone» pasa a enviar las altas al servicio propio de contactos, con comprobación antibots y confirmación por correo, y la privacidad deja de citar a MailerLite.
+
 <!-- /nexus:indice -->
 
 ## Detalle de lo pendiente
@@ -130,3 +133,19 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
 - **Podcasts:** El Podcast de Klokker (semanal, centrado en quien lleva el reloj) y Tiempo y Estilo (iVoox). Proponer una entrevista sobre el aficionado que se programa su propia app.
 - **Mismo regalo y medición que R-25:** Premium vitalicio desde RevenueCat, un mes para la audiencia y un enlace etiquetado por canal.
 - **Criterios de hecho:** contactos enviados y respuestas apuntadas aquí.
+
+### R-30 Lista de aviso de iPhone en Contact Hub en lugar de MailerLite
+
+- **Objetivo:** dejar MailerLite. Las altas van a APMY Contact Hub (`https://api.apmy.es`), donde ya están importados los 12 contactos reales de la lista (16/12/2026). Ver `../apmy-contact-hub/docs/decisiones.md` y su R-4.
+- **Ya preparado en Contact Hub:** proyecto `caliberguard` y formulario `caliberguard-ios`, con origen permitido `https://caliberguard.com` y finalidad `novedades`, versión `2026-02-12`, con el mismo texto que la casilla actual.
+- **Cambios en `src/components/WaitlistModal.astro`** (modelo: `../calcuvima-landing/src/components/NewsForm.astro`, que hace lo mismo para Calcuvima):
+  - Quitar el `action` de MailerLite y los campos ocultos `ml-submit` y `anticsrf`.
+  - Enviar `POST https://api.apmy.es/v1/subscribe` con JSON: `{"form_id":"caliberguard-ios","email":…,"fields":{},"purposes":["novedades"],"consent_version":"2026-02-12","turnstile_token":…,"website":""}`. Respuesta `202 {"ok":true}`; los errores devuelven un código, como `turnstile_failed`.
+  - Añadir el widget de Turnstile (script de `challenges.cloudflare.com` y `div.cf-turnstile` con la sitekey del Contact Hub), el campo trampa `website` oculto y `turnstile.reset()` tras un error.
+  - El texto de la casilla no puede cambiar sin subir `consent_version` también en Contact Hub.
+  - Mensaje de éxito: ahora hay doble opt-in, así que debe decir que revise su correo para confirmar.
+  - Analítica: `cta_ios_form_submit` pasa a medir solicitudes, no altas confirmadas. Actualizar el comentario o renombrar el evento.
+- **Privacidad (`src/pages/privacy.astro`):** sustituir MailerLite por Cloudflare (alojamiento del servicio de contactos y Turnstile) y SMTP2GO (envío de los correos de confirmación) como encargados, y mencionar la confirmación por correo. Textos del propietario.
+- **CSP:** la web se publica en GitHub Pages y hoy no declara CSP. Si se añade alguna, debe permitir `https://challenges.cloudflare.com` en `script-src` y `frame-src`, y `https://api.apmy.es` en `connect-src`.
+- **Depende de:** que el hostname `caliberguard.com` esté añadido al widget de Turnstile (R-4 de Contact Hub).
+- **Criterios de hecho:** alta real desde `caliberguard.com` que llega a confirmarse por correo, privacidad actualizada y ninguna referencia a MailerLite en la web.
