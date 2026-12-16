@@ -16,7 +16,7 @@ import Footer from '../components/Footer.astro';
           Volver al inicio
         </a>
         <h1 class="text-4xl lg:text-5xl font-bold text-white mb-4">Política de Privacidad</h1>
-        <p class="text-neutral-400">Última actualización: 27/11/2026</p>
+        <p class="text-neutral-400">Última actualización: 16/12/2026</p>
       </div>
 
       <div class="space-y-8 text-neutral-300 leading-relaxed text-lg">
@@ -49,12 +49,14 @@ import Footer from '../components/Footer.astro';
           <h3 class="text-xl font-semibold text-white mt-6 mb-3">2.2 Landing / Lista de espera iOS (correo electrónico)</h3>
           <ul class="list-disc pl-5 space-y-2">
             <li><strong>Qué datos recogemos:</strong> dirección de correo electrónico.</li>
-            <li><strong>Cómo los recogemos:</strong> a través del formulario de la landing, cuando el usuario introduce su email y envía el formulario (single opt-in).</li>
-            <li><strong>Finalidad:</strong> gestionar la lista de espera de la app en iOS y enviarte avisos del lanzamiento y actualizaciones relacionadas con Caliber Guard.</li>
-            <li><strong>Base jurídica:</strong> tu consentimiento, que puedes retirar en cualquier momento (por ejemplo, solicitándolo por email o mediante el enlace de baja incluido en las comunicaciones).</li>
-            <li><strong>Conservación:</strong> conservaremos tu email hasta el lanzamiento y durante un plazo razonable para enviarte actualizaciones, o hasta que solicites la baja/supresión (lo que ocurra antes).</li>
-            <li><strong>Destinatarios / Encargados:</strong> utilizamos MailerLite como proveedor para almacenar y gestionar la lista de suscriptores y el envío de correos.</li>
-            <li><strong>Transferencias internacionales:</strong> si el proveedor o sus subencargados tratan datos fuera del EEE, se aplicarán las garantías adecuadas previstas por la normativa.</li>
+            <li><strong>Cómo los recogemos:</strong> a través del formulario «Avísame si sale para iPhone» de la web, cuando introduces tu email, marcas la casilla de consentimiento y envías el formulario.</li>
+            <li><strong>Confirmación por correo (doble opt-in):</strong> te enviamos un correo con un enlace para confirmar el alta. Hasta que lo confirmas no recibes nada más, y las solicitudes que no se confirman se borran a los 30 días.</li>
+            <li><strong>Finalidad:</strong> avisarte del lanzamiento de la app en iOS y enviarte actualizaciones relacionadas con Caliber Guard.</li>
+            <li><strong>Base jurídica:</strong> tu consentimiento, que puedes retirar en cualquier momento con el enlace de baja que lleva cada correo o escribiendo al correo de contacto.</li>
+            <li><strong>Prueba del consentimiento:</strong> guardamos la fecha, el texto que aceptaste, el navegador desde el que lo hiciste y una huella irreversible (hash) de tu dirección IP, calculada con una clave secreta. No guardamos la dirección IP en claro.</li>
+            <li><strong>Conservación:</strong> hasta que te des de baja o solicites la supresión.</li>
+            <li><strong>Destinatarios / Encargados:</strong> Cloudflare, como encargado del tratamiento, aloja el servicio de contactos y la base de datos de la lista. SMTP2GO, como encargado del tratamiento, envía los correos de confirmación, bienvenida y baja.</li>
+            <li><strong>Transferencias internacionales:</strong> Cloudflare puede tratar datos fuera del Espacio Económico Europeo; lo hace al amparo de su acuerdo de tratamiento de datos, con el Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo. SMTP2GO (Sand Dune Mail Limited) está en Nueva Zelanda, país con decisión de adecuación de la Comisión Europea.</li>
             <li><strong>Derechos:</strong> puedes ejercer tus derechos de acceso, rectificación, supresión y otros, contactando en el email indicado en “Responsable del Tratamiento”.</li>
           </ul>
 
@@ -77,6 +79,11 @@ import Footer from '../components/Footer.astro';
             <li><strong>Consentimiento:</strong> Estas cookies solo se activan si usted da su consentimiento explícito a través del banner de cookies que aparece al visitar la web por primera vez.</li>
             <li><strong>Gestión:</strong> Puede aceptar o retirar su consentimiento en cualquier momento desde el enlace «Configurar cookies» del pie de la página. Al retirarlo, se borran las cookies de Google Analytics.</li>
           </ul>
+
+          <h3 class="text-xl font-semibold text-white mt-6 mb-3">2.6 Protección del formulario (Cloudflare Turnstile)</h3>
+          <p>
+            El formulario de la lista de espera usa Cloudflare Turnstile para comprobar que lo envía una persona y no un programa automático. Turnstile solo se carga cuando abres el formulario, analiza datos técnicos del navegador durante la comprobación y no se usa para publicidad. Su base jurídica es el interés legítimo en proteger el formulario frente a abusos.
+          </p>
         </section>
 
         <section>
@@ -103,8 +110,12 @@ import Footer from '../components/Footer.astro';
               <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer" class="text-yellow-400 hover:underline block mt-1 text-sm">Política de Privacidad de RevenueCat</a>
             </li>
             <li>
-              <strong>MailerLite:</strong> lo utilizamos en la web/landing para gestionar la lista de espera y el envío de comunicaciones (avisos del lanzamiento y actualizaciones).
-              <a href="https://www.mailerlite.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-yellow-400 hover:underline block mt-1 text-sm">Política de Privacidad de MailerLite</a>
+              <strong>Cloudflare:</strong> lo utilizamos en la web para alojar el servicio de contactos de la lista de espera y para la comprobación antibots Turnstile del formulario.
+              <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" class="text-yellow-400 hover:underline block mt-1 text-sm">Política de Privacidad de Cloudflare</a>
+            </li>
+            <li>
+              <strong>SMTP2GO:</strong> lo utilizamos para enviar los correos de la lista de espera (confirmación, bienvenida y baja).
+              <a href="https://www.smtp2go.com/privacy/" target="_blank" rel="noopener noreferrer" class="text-yellow-400 hover:underline block mt-1 text-sm">Política de Privacidad de SMTP2GO</a>
             </li>
           </ul>
         </section>
@@ -131,13 +142,18 @@ import Footer from '../components/Footer.astro';
           <ul class="list-disc pl-5 space-y-2">
             <li><strong>Consentimiento:</strong> Al aceptar los permisos de cámara/galería o la personalización de anuncios.</li>
             <li><strong>Ejecución de un contrato:</strong> Para gestionar su suscripción Premium (vía RevenueCat/Google Play).</li>
+            <li><strong>Consentimiento:</strong> Para la lista de espera de iOS, al marcar la casilla y confirmar el alta por correo.</li>
+            <li><strong>Interés legítimo:</strong> Para proteger el formulario de la web frente a envíos automáticos (Cloudflare Turnstile).</li>
           </ul>
         </section>
 
         <section>
           <h2 class="text-2xl font-bold text-white mb-4">7. Derechos del Usuario</h2>
           <p>
-            De acuerdo con la normativa europea (RGPD), usted tiene derecho a acceder, rectificar o suprimir sus datos. Dado que no almacenamos datos personales identificables (como nombres o emails) en nuestros servidores, la forma más efectiva de ejercer su "derecho al olvido" es desinstalar la aplicación y borrar los datos locales de su dispositivo. Para consultas específicas sobre servicios de terceros (como AdMob), deberá contactar directamente con ellos o ajustar la configuración de su ID de publicidad en su teléfono Android.
+            De acuerdo con la normativa europea (RGPD), usted tiene derecho a acceder, rectificar o suprimir sus datos. Dentro de la Aplicación no almacenamos datos personales identificables (como nombres o emails) en nuestros servidores, por lo que la forma más efectiva de ejercer su "derecho al olvido" es desinstalar la aplicación y borrar los datos locales de su dispositivo. Para consultas específicas sobre servicios de terceros (como AdMob), deberá contactar directamente con ellos o ajustar la configuración de su ID de publicidad en su teléfono Android.
+          </p>
+          <p class="mt-4">
+            Si se ha apuntado a la lista de espera de iOS, puede darse de baja con el enlace de cualquiera de nuestros correos o escribirnos para acceder a sus datos, rectificarlos o suprimirlos. También puede presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" class="text-yellow-400 hover:underline">www.aepd.es</a>).
           </p>
         </section>
 

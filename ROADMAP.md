@@ -3,7 +3,27 @@
 Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Está hecha con Astro y se publica en Cloudflare Pages en cada cambio de la rama principal. Presenta la app, sus planes gratuito y Premium, el blog y el registro de cambios de cada versión publicada en Google Play.
 
 <!-- nexus:indice -->
-## Base
+## SEO y conversión
+
+- [ ] R-19 Actividad del hilo y opiniones de foreros en la web
+  En pausa. Mostrar cuántas respuestas tiene el hilo y cuándo se actualizó, y citar comentarios del foro como testimonios, con permiso de sus autores.
+- [ ] R-20 Sinergia con el blog Completa tu Estilo
+  Los artículos se publican en Completa tu Estilo, el blog del autor, y las dos webs se enlazan. Ya enlazan las guías con etiqueta de origen; faltan las piezas nuevas.
+
+## Captación
+
+- [ ] R-25 Colaboración con canales de relojería en español
+  Contactar con Dando la Hora y Atrapando el Tiempo ofreciendo Premium vitalicio y un mes de Premium para su audiencia, con enlaces etiquetados para medir lo que llega de cada canal.
+- [ ] R-28 Presentar la app en el foro Relojes Especiales
+  Responder como autor en los hilos donde se pregunta por apps para la colección, respetando las normas del foro sobre autopromoción. Es el mayor foro de relojería en español y sus hilos siguen atrayendo lectores desde Google.
+- [ ] R-29 Segunda ronda de canales y podcasts con la 1.4
+  Cuando salga la cronometría por posiciones, contactar con Horas y Minutos, El Relojero Aficionado y los podcasts El Podcast de Klokker y Tiempo y Estilo, con lo aprendido en la primera ronda.
+- [ ] R-30 Lista de aviso de iPhone en Contact Hub en lugar de MailerLite
+  El formulario «Avísame si sale para iPhone» ya envía las altas al servicio propio de contactos, con comprobación antibots y confirmación por correo. Falta publicarlo y probar un alta real.
+- [ ] R-31 Privacidad con Cloudflare y SMTP2GO en lugar de MailerLite
+  Política reescrita con Cloudflare, SMTP2GO, Turnstile y la confirmación por correo, sin MailerLite. Falta que la apruebes y publicarla junto con R-30.
+
+## Completadas
 
 - [x] R-1 Landing con presentación, funciones, planes y blog
   Página principal con cabecera, funciones, público, historia, artículos, planes y enlace a Google Play, más la política de privacidad.
@@ -11,9 +31,6 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
   Google Analytics con banner de cookies, verificación de Search Console, sitemap, robots.txt, imágenes optimizadas y app-ads.txt para AdMob.
 - [x] R-3 Despliegue en Cloudflare Pages
   Publicación automática desde GitHub, con página 404 correcta y sin indexar las vistas previas.
-
-## Contenido
-
 - [x] R-4 Registro de cambios al día con la app publicada
   Al día con la 1.3.1 (calendario en castellano, novedades al actualizar y aviso de copia nueva); la 1.3.2 y la 1.4 aparecen como próximas.
 - [x] R-5 Actualizar las tarjetas de planes con las novedades de la 1.3
@@ -22,9 +39,6 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
   Enlaces al hilo de Hablemos de Relojes en la historia del creador, junto al registro de cambios y en el pie, con medición de clics por posición.
 - [x] R-23 Guía de estilo para escribir en el hilo de HdR
   Guía sacada de las intervenciones de Tony en el hilo, con su tono, la estructura de actualizaciones, avisos y respuestas, y las peticiones que siguen abiertas.
-
-## SEO y conversión
-
 - [x] R-7 Favicon ligero y metadatos para buscadores y redes sociales
   Favicon de 4 MB y logos por defecto de Astro sustituidos por el de Caliber Guard en pocos KB. Cada página tiene ya título, descripción, canonical e imagen para compartir.
 - [x] R-8 Quitar promesas falsas y unificar qué es gratis y qué es Premium
@@ -49,33 +63,16 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
   Páginas de cronometría, registro de uso e inventario para el seguro, enlazadas desde la portada y el pie. El blog pasa a R-20.
 - [x] R-18 Enlace a la web desde el hilo del foro
   El hilo de Hablemos de Relojes enlaza a la web con etiqueta de origen, así que Analytics muestra las visitas que llegan desde el foro.
-- [ ] R-19 Actividad del hilo y opiniones de foreros en la web
-  En pausa. Mostrar cuántas respuestas tiene el hilo y cuándo se actualizó, y citar comentarios del foro como testimonios, con permiso de sus autores.
-- [ ] R-20 Sinergia con el blog Completa tu Estilo
-  Los artículos se publican en Completa tu Estilo, el blog del autor, y las dos webs se enlazan. Ya enlazan las guías con etiqueta de origen; faltan las piezas nuevas.
 - [x] R-21 Capturas nuevas de la app en la web
   Capturas de la versión 1.3 con la colección real en el hero, las funciones, la privacidad y la imagen para compartir, más ocho imágenes listas para Google Play.
 - [x] R-22 Subir las capturas nuevas a la ficha de Google Play
   Las ocho capturas de la 1.3 ya están en la ficha. La del calendario se cambiará cuando salga la 1.3.1, que lo muestra en castellano.
-
-## Captación
-
 - [x] R-24 Diagnóstico de retención y conversión desde mayo
   Desde marzo, 76 instalaciones nuevas, casi todas en marzo y abril, y una al mes desde junio; la base se mantiene en unos 40 móviles, pero solo 9 abren la app cada mes. El problema principal es de llegada, no de abandono.
-- [ ] R-25 Colaboración con canales de relojería en español
-  Contactar con Dando la Hora y Atrapando el Tiempo ofreciendo Premium vitalicio y un mes de Premium para su audiencia, con enlaces etiquetados para medir lo que llega de cada canal.
 - [x] R-26 Intervención en el hilo de HdR con la 1.3
   Publicada en el mensaje 62 del hilo el 27/11/2026: copia mensual gratis, aviso de copia, prueba de 24 h y copias más fiables, con la 1.4 de la cronometría como lo siguiente.
 - [x] R-27 Ficha de Google Play que aparezca en las búsquedas
   Descripciones nuevas publicadas el 27/11/2026, al día con la 1.3 y con las palabras que buscan los aficionados. Hacia el 25/12/2026, comparar las instalaciones por búsqueda con las de antes.
-- [ ] R-28 Presentar la app en el foro Relojes Especiales
-  Responder como autor en los hilos donde se pregunta por apps para la colección, respetando las normas del foro sobre autopromoción. Es el mayor foro de relojería en español y sus hilos siguen atrayendo lectores desde Google.
-- [ ] R-29 Segunda ronda de canales y podcasts con la 1.4
-  Cuando salga la cronometría por posiciones, contactar con Horas y Minutos, El Relojero Aficionado y los podcasts El Podcast de Klokker y Tiempo y Estilo, con lo aprendido en la primera ronda.
-- [ ] R-30 Lista de aviso de iPhone en Contact Hub en lugar de MailerLite
-  El formulario «Avísame si sale para iPhone» pasa a enviar las altas al servicio propio de contactos, con comprobación antibots y confirmación por correo. Es urgente: MailerLite ya está vacío.
-- [ ] R-31 Privacidad con Cloudflare y SMTP2GO en lugar de MailerLite
-  Actualizar la política de privacidad para que la lista de aviso nombre a los proveedores reales y explique la confirmación por correo.
 
 <!-- /nexus:indice -->
 
@@ -140,6 +137,7 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
 
 - **Objetivo:** dejar MailerLite. Las altas van a APMY Contact Hub (`https://api.apmy.es`), donde ya están importados los 12 contactos reales de la lista. Ver `../apmy-contact-hub/docs/decisiones.md`, 16/12/2026.
 - **Urgente:** el propietario ya ha vaciado MailerLite (16/12/2026). Mientras el formulario siga apuntando allí, cada alta nueva se queda en MailerLite y hay que pasarla a mano.
+- **Estado (16/12/2026):** el formulario nuevo está escrito en `src/components/WaitlistModal.astro`, compila y Contact Hub acepta el origen `caliberguard.com` (una prueba con token falso devuelve `turnstile_failed`, como debe). Turnstile se carga al abrir el modal, no en cada visita. Falta publicar y hacer un alta real que llegue a confirmarse.
 - **Ya hecho en Contact Hub:**
   - proyecto `caliberguard` y formulario `caliberguard-ios`, con origen permitido `https://caliberguard.com`;
   - finalidad `novedades`, versión `2026-02-12`, con el mismo texto que la casilla actual;
@@ -162,6 +160,7 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
 
 ### R-31 Privacidad con Cloudflare y SMTP2GO en lugar de MailerLite
 
+- **Estado (16/12/2026):** texto reescrito en `src/pages/privacy.astro` (apartados 2.2, 2.6 nuevo de Turnstile, terceros, base jurídica y derechos), con fecha 16/12/2026. Pendiente de aprobación del propietario.
 - **Objetivo:** que `src/pages/privacy.astro` describa el tratamiento real de la lista de aviso una vez hecha R-30.
 - **Qué cambia** (textos del propietario; el agente puede proponer un borrador para que lo apruebe):
   - Encargados: quitar MailerLite (la línea de destinatarios y su ficha con enlace en la lista de terceros) y añadir:

@@ -9,27 +9,42 @@
     </button>
   </div>
   
-  <form id="waitlist-form" class="space-y-4" method="POST" action="https://assets.mailerlite.com/jsonp/1679408/forms/179203917310068240/subscribe">
+  <form
+    id="waitlist-form"
+    class="space-y-4"
+    novalidate
+    data-api="https://api.apmy.es"
+    data-form-id="caliberguard-ios"
+    data-consent-version="2026-02-12"
+  >
     <div>
       <label for="email" class="block text-sm font-medium text-text-muted mb-1">Email</label>
       <input 
         type="email" 
         id="email" 
-        name="fields[email]" 
+        name="email" 
         required 
+        autocomplete="email"
+        inputmode="email"
+        maxlength="254"
         placeholder="tu@email.com"
         class="w-full bg-background border border-border rounded-lg px-4 py-2 text-text-main focus:outline-none focus:ring-2 focus:ring-primary"
       />
     </div>
 
-    <!-- Hidden fields for MailerLite -->
-    <input type="hidden" name="ml-submit" value="1">
-    <input type="hidden" name="anticsrf" value="true">
-    <!-- Consent Checkbox -->
+    <!-- Campo trampa: las personas no lo ven; si llega relleno, Contact Hub descarta el alta -->
+    <div class="absolute -left-[10000px] w-px h-px overflow-hidden" aria-hidden="true">
+      <label for="waitlist-website">No rellenes este campo</label>
+      <input id="waitlist-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <!-- Consent Checkbox: el texto debe ser idéntico al registrado en Contact Hub
+         (migrations/0004_caliberguard.sql). Si cambia, sube consent_version aquí y allí a la vez. -->
     <div class="flex items-start gap-3 group">
       <div class="flex items-center h-5 mt-0.5">
         <input 
           id="marketing_consent" 
+          name="novedades"
           type="checkbox" 
           required
           class="w-4 h-4 rounded border-border bg-background text-primary focus:ring-primary focus:ring-offset-surface cursor-pointer accent-primary"
@@ -40,6 +55,9 @@
       </label>
     </div>
 
+    <!-- Cloudflare Turnstile: el script se carga al abrir el modal -->
+    <div class="cf-turnstile min-h-[65px]" data-sitekey="0x4AAAAAAF_1kBUHarPCwuhu" data-language="es" data-theme="dark"></div>
+
     <button 
       id="submit-btn"
       type="submit" 
@@ -48,47 +66,84 @@
       <span>Notificarme</span>
       <div id="loading-spinner" class="hidden ml-2 w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin"></div>
     </button>
+
+    <p id="error-message" class="hidden text-red-400 text-sm text-center" role="alert"></p>
     
     <!-- Legal Text (GDPR First Layer) -->
     <p class="text-xs text-text-muted leading-snug border-t border-border/50 pt-3">
       <span class="font-semibold">Responsable:</span> Antonio P. Madrazo Yáñez. 
-      <span class="font-semibold">Finalidad:</span> gestionar la lista de espera y enviarte avisos. 
+      <span class="font-semibold">Finalidad:</span> avisarte del lanzamiento para iPhone y de las novedades de Caliber Guard. 
       <span class="font-semibold">Base:</span> tu consentimiento. 
+      <span class="font-semibold">Encargados:</span> Cloudflare y SMTP2GO. 
       <span class="font-semibold">Derechos:</span> acceso, rectificación y supresión. 
       Más info en la <a href="/privacy/" class="underline hover:text-text-main transition-colors">Política de Privacidad</a>.
     </p>
   </form>
 
-  <div id="success-message" class="hidden mt-4 text-center">
+  <div id="success-message" class="hidden mt-4 text-center" role="status" tabindex="-1">
     <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-green-900/30 text-green-400 mb-2">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
     </div>
-    <p class="text-green-400 font-medium">¡Gracias!</p>
-    <p class="text-sm text-text-muted">Estás en la lista. Te escribiré en cuanto haya novedades de la versión para iPhone.</p>
-  </div>
-  
-  <div id="error-message" class="hidden mt-4 text-center">
-    <p class="text-red-400 text-sm">Hubo un error al suscribirte. Por favor, inténtalo de nuevo.</p>
+    <p class="text-green-400 font-medium">Revisa tu correo</p>
+    <p class="text-sm text-text-muted">Te he enviado un enlace de confirmación: hasta que lo abras y pulses «Confirmar», no te apunto. Si no llega, mira en spam o promociones.</p>
   </div>
 </dialog>
 
 <script>
-  const modal = document.getElementById('ios-waitlist-modal');
+  declare global {
+    interface Window {
+      turnstile?: { reset: (el?: string | HTMLElement) => void };
+    }
+  }
+
+  const modal = document.getElementById('ios-waitlist-modal') as HTMLDialogElement | null;
   const closeBtn = document.getElementById('close-modal');
-  const form = document.getElementById('waitlist-form') as HTMLFormElement;
+  const form = document.getElementById('waitlist-form') as HTMLFormElement | null;
   const successMsg = document.getElementById('success-message');
   const errorMsg = document.getElementById('error-message');
-  const submitBtn = document.getElementById('submit-btn');
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
   const loadingSpinner = document.getElementById('loading-spinner');
   const btnText = submitBtn?.querySelector('span');
-  
-  const openButtons = document.querySelectorAll('.js-open-ios-waitlist');
 
-  openButtons.forEach(btn => {
+  // Errores que devuelve Contact Hub (POST /v1/subscribe → { ok: false, error: código })
+  const MESSAGES: Record<string, string> = {
+    invalid_email: 'Ese email no parece válido. Revísalo e inténtalo de nuevo.',
+    missing_required_purpose: 'Marca la casilla para que pueda avisarte.',
+    turnstile_failed: 'No se ha podido completar la comprobación de seguridad. Inténtalo de nuevo.',
+    consent_version_mismatch: 'Esta página está desactualizada. Recárgala e inténtalo de nuevo.',
+    rate_limited: 'Ahora mismo hay demasiadas solicitudes. Inténtalo de nuevo en unos minutos.',
+  };
+  const DEFAULT_MESSAGE = 'No se pudo completar el alta. Inténtalo de nuevo en unos minutos.';
+
+  // Turnstile solo se carga cuando alguien abre el formulario: así el resto
+  // de visitas no conecta con Cloudflare ni paga su peso.
+  let turnstileLoaded = false;
+  function loadTurnstile() {
+    if (turnstileLoaded) return;
+    turnstileLoaded = true;
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    script.async = true;
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
+  function resetButton() {
+    submitBtn?.removeAttribute('disabled');
+    loadingSpinner?.classList.add('hidden');
+    if (btnText) btnText.textContent = 'Notificarme';
+  }
+
+  function showError(message: string) {
+    if (!errorMsg) return;
+    errorMsg.textContent = message;
+    errorMsg.classList.remove('hidden');
+  }
+
+  document.querySelectorAll('.js-open-ios-waitlist').forEach(btn => {
     btn.addEventListener('click', () => {
-      // @ts-ignore
       modal?.showModal();
-      // Analytics
+      loadTurnstile();
       // @ts-ignore
       if (typeof gtag !== 'undefined') {
         // @ts-ignore
@@ -97,89 +152,76 @@
     });
   });
 
-  closeBtn?.addEventListener('click', () => {
-    // @ts-ignore
-    modal?.close();
-  });
+  closeBtn?.addEventListener('click', () => modal?.close());
 
   // Close on backdrop click
   modal?.addEventListener('click', (e) => {
-    const dialogDimensions = modal.getBoundingClientRect()
-    if (
-      e.clientX < dialogDimensions.left ||
-      e.clientX > dialogDimensions.right ||
-      e.clientY < dialogDimensions.top ||
-      e.clientY > dialogDimensions.bottom
-    ) {
-      // @ts-ignore
-      modal.close()
+    const rect = modal.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+      modal.close();
     }
+  });
+
+  // Al cerrar tras un alta, el formulario vuelve a estar listo para otra
+  modal?.addEventListener('close', () => {
+    if (!form || !form.classList.contains('hidden')) return;
+    form.reset();
+    form.classList.remove('hidden');
+    successMsg?.classList.add('hidden');
+    resetButton();
+    window.turnstile?.reset();
   });
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
-    // UI Loading State
-    if (submitBtn) submitBtn.setAttribute('disabled', 'true');
-    if (loadingSpinner) loadingSpinner.classList.remove('hidden');
-    if (btnText) btnText.textContent = 'Enviando...';
-    if (errorMsg) errorMsg.classList.add('hidden');
+    errorMsg?.classList.add('hidden');
 
-    const formData = new FormData(form);
+    const data = new FormData(form);
+    const email = String(data.get('email') ?? '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showError(MESSAGES.invalid_email!);
+    if (!data.get('novedades')) return showError(MESSAGES.missing_required_purpose!);
+    if (!data.get('cf-turnstile-response')) {
+      return showError('Espera a que se complete la comprobación de seguridad.');
+    }
+
+    submitBtn?.setAttribute('disabled', 'true');
+    loadingSpinner?.classList.remove('hidden');
+    if (btnText) btnText.textContent = 'Enviando...';
 
     try {
-      // MailerLite admite CORS y responde JSON: { success: true } o
-      // { success: false, errors: { fields: { email: ['…'] } } }.
-      const response = await fetch(form.action, {
+      const res = await fetch(`${form.dataset.api}/v1/subscribe`, {
         method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' },
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          form_id: form.dataset.formId,
+          email,
+          fields: {},
+          purposes: ['novedades'],
+          consent_version: form.dataset.consentVersion,
+          turnstile_token: data.get('cf-turnstile-response'),
+          website: data.get('website') ?? '',
+        }),
       });
-      const result = await response.json().catch(() => null);
-      if (!response.ok || !result?.success) {
-        throw new Error(result?.errors?.fields?.email ? 'invalid_email' : 'subscribe_failed');
-      }
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !body.ok) throw new Error(body.error ?? 'http');
 
-      form.style.display = 'none';
+      form.classList.add('hidden');
       successMsg?.classList.remove('hidden');
+      successMsg?.focus();
 
-      // Analytics: solo altas confirmadas por MailerLite
+      // Analytics: solicitudes aceptadas por Contact Hub. El alta se completa
+      // cuando la persona confirma desde el correo, y eso no se mide aquí.
       // @ts-ignore
       if (typeof gtag !== 'undefined') {
         // @ts-ignore
         gtag('event', 'cta_ios_form_submit');
       }
-
-      // Close after 3s
-      setTimeout(() => {
-        // @ts-ignore
-        modal?.close();
-        // Reset form for next time
-        setTimeout(() => {
-          form.reset();
-          form.style.display = 'block';
-          successMsg?.classList.add('hidden');
-          if (submitBtn) submitBtn.removeAttribute('disabled');
-          if (loadingSpinner) loadingSpinner.classList.add('hidden');
-          if (btnText) btnText.textContent = 'Notificarme';
-        }, 500);
-      }, 3000);
-
     } catch (err) {
-      console.error('Submission error:', err);
-      // Reset UI
-      if (submitBtn) submitBtn.removeAttribute('disabled');
-      if (loadingSpinner) loadingSpinner.classList.add('hidden');
-      if (btnText) btnText.textContent = 'Notificarme';
-      if (errorMsg) {
-        const text = errorMsg.querySelector('p');
-        if (text) {
-          text.textContent = err instanceof Error && err.message === 'invalid_email'
-            ? 'Ese email no parece válido. Revísalo e inténtalo de nuevo.'
-            : 'No se pudo completar el alta. Inténtalo de nuevo en unos minutos.';
-        }
-        errorMsg.classList.remove('hidden');
-      }
+      const code = err instanceof Error ? err.message : '';
+      if (!MESSAGES[code]) console.error('Submission error:', err);
+      showError(MESSAGES[code] ?? DEFAULT_MESSAGE);
+      window.turnstile?.reset();
+      resetButton();
     }
   });
 </script>
