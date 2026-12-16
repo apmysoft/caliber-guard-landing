@@ -18,10 +18,6 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
   Responder como autor en los hilos donde se pregunta por apps para la colección, respetando las normas del foro sobre autopromoción. Es el mayor foro de relojería en español y sus hilos siguen atrayendo lectores desde Google.
 - [ ] R-29 Segunda ronda de canales y podcasts con la 1.4
   Cuando salga la cronometría por posiciones, contactar con Horas y Minutos, El Relojero Aficionado y los podcasts El Podcast de Klokker y Tiempo y Estilo, con lo aprendido en la primera ronda.
-- [ ] R-30 Lista de aviso de iPhone en Contact Hub en lugar de MailerLite
-  El formulario «Avísame si sale para iPhone» ya envía las altas al servicio propio de contactos, con comprobación antibots y confirmación por correo. Falta publicarlo y probar un alta real.
-- [ ] R-31 Privacidad con Cloudflare y SMTP2GO en lugar de MailerLite
-  Política reescrita con Cloudflare, SMTP2GO, Turnstile y la confirmación por correo, sin MailerLite. Falta que la apruebes y publicarla junto con R-30.
 
 ## Completadas
 
@@ -73,6 +69,10 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
   Publicada en el mensaje 62 del hilo el 27/11/2026: copia mensual gratis, aviso de copia, prueba de 24 h y copias más fiables, con la 1.4 de la cronometría como lo siguiente.
 - [x] R-27 Ficha de Google Play que aparezca en las búsquedas
   Descripciones nuevas publicadas el 27/11/2026, al día con la 1.3 y con las palabras que buscan los aficionados. Hacia el 25/12/2026, comparar las instalaciones por búsqueda con las de antes.
+- [x] R-30 Lista de aviso de iPhone en Contact Hub en lugar de MailerLite
+  El formulario «Avísame si sale para iPhone» envía las altas al servicio propio de contactos, con comprobación antibots y confirmación por correo. Probado el 16/12/2026 con un alta real confirmada.
+- [x] R-31 Privacidad con Cloudflare y SMTP2GO en lugar de MailerLite
+  La política nombra a Cloudflare y SMTP2GO como encargados, explica la confirmación por correo y la comprobación antibots, y ya no menciona MailerLite.
 
 <!-- /nexus:indice -->
 
@@ -132,45 +132,3 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
 - **Podcasts:** El Podcast de Klokker (semanal, centrado en quien lleva el reloj) y Tiempo y Estilo (iVoox). Proponer una entrevista sobre el aficionado que se programa su propia app.
 - **Mismo regalo y medición que R-25:** Premium vitalicio desde RevenueCat, un mes para la audiencia y un enlace etiquetado por canal.
 - **Criterios de hecho:** contactos enviados y respuestas apuntadas aquí.
-
-### R-30 Lista de aviso de iPhone en Contact Hub en lugar de MailerLite
-
-- **Objetivo:** dejar MailerLite. Las altas van a APMY Contact Hub (`https://api.apmy.es`), donde ya están importados los 12 contactos reales de la lista. Ver `../apmy-contact-hub/docs/decisiones.md`, 16/12/2026.
-- **Urgente:** el propietario ya ha vaciado MailerLite (16/12/2026). Mientras el formulario siga apuntando allí, cada alta nueva se queda en MailerLite y hay que pasarla a mano.
-- **Estado (16/12/2026):** el formulario nuevo está escrito en `src/components/WaitlistModal.astro`, compila y Contact Hub acepta el origen `caliberguard.com` (una prueba con token falso devuelve `turnstile_failed`, como debe). Turnstile se carga al abrir el modal, no en cada visita. Falta publicar y hacer un alta real que llegue a confirmarse.
-- **Ya hecho en Contact Hub:**
-  - proyecto `caliberguard` y formulario `caliberguard-ios`, con origen permitido `https://caliberguard.com`;
-  - finalidad `novedades`, versión `2026-02-12`, con el mismo texto que la casilla actual;
-  - `caliberguard.com` añadido al widget de Turnstile, sitekey `0x4AAAAAAF_1kBUHarPCwuhu` (la misma que Calcuvima).
-- **Cambios en `src/components/WaitlistModal.astro`** (modelo: `../calcuvima-landing/src/components/NewsForm.astro`):
-  - Quitar el `action` de MailerLite y los campos ocultos `ml-submit` y `anticsrf`.
-  - Enviar `POST https://api.apmy.es/v1/subscribe` con JSON: `{"form_id":"caliberguard-ios","email":…,"fields":{},"purposes":["novedades"],"consent_version":"2026-02-12","turnstile_token":…,"website":""}`.
-    - Respuesta `202 {"ok":true}`.
-    - Los errores llevan un código (`turnstile_failed`, `invalid_email`, `rate_limited`…). Los mensajes en español están en el modelo.
-  - Añadir:
-    - el script de Turnstile (`https://challenges.cloudflare.com/turnstile/v0/api.js`);
-    - `div.cf-turnstile` con la sitekey;
-    - el campo trampa `website` oculto;
-    - `turnstile.reset()` después de un error.
-  - No cambiar el texto de la casilla sin subir `consent_version` también en Contact Hub (nueva migración allí).
-  - Mensaje de éxito: con el doble opt-in, debe pedir que revise el correo para confirmar.
-  - Analítica: `cta_ios_form_submit` pasa a medir solicitudes, no altas confirmadas. Cambiar el comentario o renombrar el evento.
-- **CSP:** la web se publica en GitHub Pages y no declara CSP. Si se añade, debe permitir `https://challenges.cloudflare.com` en `script-src` y `frame-src`, y `https://api.apmy.es` en `connect-src`.
-- **Criterios de hecho:** alta real desde `caliberguard.com` que llega a confirmarse por correo, y ninguna referencia a MailerLite en el formulario. Publicar a la vez que R-31.
-
-### R-31 Privacidad con Cloudflare y SMTP2GO en lugar de MailerLite
-
-- **Estado (16/12/2026):** texto reescrito en `src/pages/privacy.astro` (apartados 2.2, 2.6 nuevo de Turnstile, terceros, base jurídica y derechos), con fecha 16/12/2026. Pendiente de aprobación del propietario.
-- **Objetivo:** que `src/pages/privacy.astro` describa el tratamiento real de la lista de aviso una vez hecha R-30.
-- **Qué cambia** (textos del propietario; el agente puede proponer un borrador para que lo apruebe):
-  - Encargados: quitar MailerLite (la línea de destinatarios y su ficha con enlace en la lista de terceros) y añadir:
-    - Cloudflare, que aloja el servicio de contactos y la comprobación antibots Turnstile;
-    - SMTP2GO, que envía los correos de confirmación, bienvenida y baja.
-  - Explicar la confirmación por correo (doble opt-in) y que cada correo lleva un enlace de baja.
-  - Transferencias internacionales:
-    - Cloudflare tiene DPA 6.4, con el Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo;
-    - SMTP2GO es Sand Dune Mail Limited, de Nueva Zelanda, país con decisión de adecuación, con DPA firmado el 16/12/2026.
-  - Conservación: hasta la baja. Las solicitudes sin confirmar se borran a los 30 días.
-  - Turnstile: mencionarlo donde se habla de terceros o cookies.
-- **Depende de:** R-30. Publicar las dos a la vez.
-- **Criterios de hecho:** texto aprobado por el propietario y publicado, sin menciones a MailerLite.
