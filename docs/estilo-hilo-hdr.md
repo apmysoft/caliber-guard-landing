@@ -114,9 +114,9 @@ Modelo: mensaje #58 y su arreglo en #59.
 
 ## 7. Estado del hilo (comprobar antes de cada intervención)
 
-- **Última versión contada en el hilo:** 1.3.1, en el mensaje #63 (04/12/2026): calendario en castellano, novedades al actualizar, aviso de copia nueva para quien no la haya hecho desde la 1.3 y banner adaptado. Se adelantó la 1.3.2 (elegir la moneda y CSV completo reimportable) y después la cronometría (1.4). La 1.3 se contó en el #62 (27/11/2026).
+- **Última versión contada en el hilo:** 1.3.2, en el mensaje #64 (17/12/2026): elegir la moneda (sin convertir los importes) y exportación CSV completa y reimportable (Premium). Se pidió a quien use otra moneda que cuente si importes, gráficos e informes salen bien, y se anunció la cronometría como lo siguiente. La 1.3.1 se contó en el #63 (04/12/2026) y la 1.3 en el #62 (27/11/2026).
 - **Capturas de cada mensaje:** en `store/foro/<versión>/`.
-- **Pendiente de respuesta:** en el #62 y otra vez en el #63 se pidió que alguien hiciera una copia y la restaurara y contara si volvió todo. Cuando alguien responda, agradéceselo.
+- **Pendiente de respuesta:** en el #62, el #63 y el #64 se pidió que alguien hiciera una copia y la restaurara y contara si volvió todo. Cuando alguien responda, agradéceselo.
 - En el mensaje #56 llamó «1.2.4» a la versión que el registro de cambios de la web da como v1.2.5. Al citar versiones, usa las del registro (`src/content/changelog.json`).
 - Hay promesas y peticiones abiertas en el hilo. Cuando alguna se cumpla, menciónalo y agradéceselo a quien lo pidió:
   - Seguimiento del envío en la wishlist: soymicmic, #21–#24.
