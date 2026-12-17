@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WaitlistModal from '../components/WaitlistModal.astro';
+import { SITE_URL, HDR_THREAD_URL, playUrl } from '../config';
+import { featurePages, featureUrl } from '../content/features';
+import { released, upcoming, versionAnchor, NOVEDADES_PATH } from '../content/changelog';
+
+const latest = released[0]!;
+const featureLabel = (slug: string) => featurePages.find((p) => p.slug === slug)?.label;
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Caliber Guard', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Novedades', item: new URL(NOVEDADES_PATH, SITE_URL).href },
+  ],
+};
+---
+
+<Layout
+  title="Novedades de Caliber Guard: todas las versiones de la app"
+  description={`Qué trae cada versión de Caliber Guard, la app Android para coleccionistas de relojes. La última, la ${latest.version.replace('v', '')}: ${latest.puntos.map((p) => p.titulo.charAt(0).toLowerCase() + p.titulo.slice(1)).join(', ')}.`}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+  <Header />
+  <main class="overflow-x-hidden pt-24 lg:pt-32 pb-16 lg:pb-24">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <nav aria-label="Ruta" class="text-sm text-text-muted mb-8">
+        <a href="/" class="hover:text-text-main transition-colors">Inicio</a>
+        <span class="mx-2" aria-hidden="true">/</span>
+        <span class="text-text-main">Novedades</span>
+      </nav>
+
+      <header class="space-y-4 mb-12">
+        <h1 class="text-4xl lg:text-5xl font-bold leading-tight text-balance">Novedades de Caliber Guard</h1>
+        <p class="text-lg text-text-muted text-balance">
+          Lo que trae cada versión de la app, de la más reciente a la primera. Muchas mejoras salen de lo que
+          proponen los aficionados en el
+          <a href={HDR_THREAD_URL} target="_blank" rel="noopener" data-position="novedades" class="js-ga-forum-link text-primary underline underline-offset-4 hover:text-primary-hover">hilo de Hablemos de Relojes</a>.
+        </p>
+      </header>
+
+      {upcoming.length > 0 && (
+        <aside class="mb-12 rounded-2xl bg-surface border border-dashed border-cyan-400/30 p-6">
+          <h2 class="text-sm font-bold uppercase tracking-wide text-cyan-400 mb-3">Lo siguiente</h2>
+          {upcoming.map((entry) => (
+            <ul class="space-y-2">
+              {entry.puntos.map((p) => (
+                <li class="text-text-muted">
+                  <strong class="text-text-main">{p.titulo}</strong> ({entry.version}). {p.texto}
+                  {p.funcion && (
+                    <> <a href={featureUrl(p.funcion)} class="text-primary underline underline-offset-4 hover:text-primary-hover">Cómo funciona hoy</a>.</>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </aside>
+      )}
+
+      <ol class="space-y-12">
+        {released.map((entry, i) => (
+          <li id={versionAnchor(entry.version)} class="scroll-mt-24 border-t border-border pt-8">
+            <h2 class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-5">
+              <a href={`#${versionAnchor(entry.version)}`} class="text-2xl font-bold text-text-main hover:text-primary transition-colors">
+                Versión {entry.version.replace('v', '')}
+              </a>
+              <time datetime={entry.isoDate} class="text-sm font-mono text-text-muted">{entry.date}</time>
+              {i === 0 && <span class="text-xs font-bold uppercase tracking-wide text-primary">Última</span>}
+            </h2>
+            <ul class="space-y-4">
+              {entry.puntos.map((p) => (
+                <li>
+                  <h3 class="font-semibold text-text-main">{p.titulo}</h3>
+                  <p class="text-text-muted leading-relaxed">
+                    {p.texto}
+                    {p.funcion && (
+                      <> <a href={featureUrl(p.funcion)} class="text-primary underline underline-offset-4 hover:text-primary-hover">Más sobre {featureLabel(p.funcion)?.toLowerCase()}</a>.</>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+
+      <section class="text-center space-y-6 border-t border-border mt-16 pt-12">
+        <h2 class="text-2xl font-bold">¿Aún no la tienes?</h2>
+        <p class="text-text-muted text-lg">Gratis, sin crear cuenta y con tus datos guardados en tu móvil.</p>
+        <a
+          href={playUrl('novedades')}
+          data-position="novedades"
+          class="js-ga-android-link inline-flex items-center justify-center px-8 py-4 bg-primary hover:bg-primary-hover text-black font-bold rounded-full transition-colors"
+        >
+          Descargar en Google Play
+        </a>
+      </section>
+    </div>
+  </main>
+  <Footer />
+  <WaitlistModal />
+</Layout>

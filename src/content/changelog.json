@@ -2,56 +2,198 @@
     {
         "version": "v1.0",
         "date": "15 Feb 2026",
-        "description": "Fase beta cerrada. Funciones: alta de relojes, registro de uso, wishlist, analítica y exportación de datos."
+        "isoDate": "2026-02-15",
+        "description": "Fase beta cerrada. Funciones: alta de relojes, registro de uso, wishlist, analítica y exportación de datos.",
+        "puntos": [
+            {
+                "titulo": "Primera versión, en beta cerrada",
+                "texto": "Alta de relojes con su ficha, registro de los días que llevas cada uno, lista de deseos, analítica de la colección y exportación de los datos.",
+                "funcion": "inventario-de-relojes"
+            }
+        ]
     },
     {
         "version": "v1.1.2",
         "date": "19 Mar 2026",
-        "description": "Lanzamiento de la app en Google Play para todo el público. Mejoras en el rendimiento y corrección de errores. Rediseño de la pestaña de uso."
+        "isoDate": "2026-03-19",
+        "description": "Lanzamiento de la app en Google Play para todo el público. Mejoras en el rendimiento y corrección de errores. Rediseño de la pestaña de uso.",
+        "puntos": [
+            {
+                "titulo": "Disponible en Google Play",
+                "texto": "La app sale de la beta y cualquiera puede instalarla."
+            },
+            {
+                "titulo": "Pestaña de uso rediseñada",
+                "texto": "Más clara para apuntar qué reloj llevas cada día.",
+                "funcion": "registro-de-uso-de-relojes"
+            },
+            {
+                "titulo": "Más rápida y más estable",
+                "texto": "Mejoras de rendimiento y corrección de errores."
+            }
+        ]
     },
     {
         "version": "v1.2",
         "date": "24 Mar 2026",
-        "description": "Añadidas más de 200 marcas de relojes a la base de datos."
+        "isoDate": "2026-03-24",
+        "description": "Añadidas más de 200 marcas de relojes a la base de datos.",
+        "puntos": [
+            {
+                "titulo": "Más de 200 marcas",
+                "texto": "La base de datos de la app incluye ya más de 200 marcas de relojes."
+            }
+        ]
     },
     {
         "version": "v1.2.1",
         "date": "28 Mar 2026",
-        "description": "Importación de tu colección previa de relojes mediante CSV."
+        "isoDate": "2026-03-28",
+        "description": "Importación de tu colección previa de relojes mediante CSV.",
+        "puntos": [
+            {
+                "titulo": "Importa tu colección desde un CSV",
+                "texto": "Si ya llevabas tus relojes en Excel o en otra app, los pasas a Caliber Guard de una vez, sin darlos de alta a mano.",
+                "funcion": "inventario-de-relojes"
+            }
+        ]
     },
     {
         "version": "v1.2.2",
         "date": "1 Abr 2026",
-        "description": "Informes de uso por periodos y exportación de datos. Mejoras en el rendimiento y corrección de errores."
+        "isoDate": "2026-04-01",
+        "description": "Informes de uso por periodos y exportación de datos. Mejoras en el rendimiento y corrección de errores.",
+        "puntos": [
+            {
+                "titulo": "Informes de uso por periodos",
+                "texto": "Qué relojes has llevado en un mes, un trimestre o un año.",
+                "funcion": "registro-de-uso-de-relojes"
+            },
+            {
+                "titulo": "Exportación de datos",
+                "texto": "Saca los datos de la colección fuera de la app."
+            },
+            {
+                "titulo": "Más rápida y más estable",
+                "texto": "Mejoras de rendimiento y corrección de errores."
+            }
+        ]
     },
     {
         "version": "v1.2.5",
         "date": "10 May 2026",
-        "description": "Mejoras en la herramienta de fotografía, centralización de datos del reloj, modo privacidad económica, corrección de errores en el menú de puestas y en las copias de seguridad."
+        "isoDate": "2026-05-10",
+        "description": "Mejoras en la herramienta de fotografía, centralización de datos del reloj, modo privacidad económica, corrección de errores en el menú de puestas y en las copias de seguridad.",
+        "puntos": [
+            {
+                "titulo": "Mejores fotos de cada reloj",
+                "texto": "La herramienta de fotografía es más cómoda de usar."
+            },
+            {
+                "titulo": "Todos los datos del reloj en su ficha",
+                "texto": "La información de cada reloj está reunida en un solo sitio.",
+                "funcion": "inventario-de-relojes"
+            },
+            {
+                "titulo": "Modo privacidad económica",
+                "texto": "Difumina los importes de la analítica para enseñar la colección sin enseñar lo que vale."
+            },
+            {
+                "titulo": "Correcciones",
+                "texto": "Arreglados fallos en el menú de puestas y en las copias de seguridad."
+            }
+        ]
     },
     {
         "version": "v1.2.6",
         "date": "24 May 2026",
-        "description": "Mejora de rendimiento de la app en el arranque en frío, corrección de errores. Nuevos gráficos en la sección de estadísticas de uso."
+        "isoDate": "2026-05-24",
+        "description": "Mejora de rendimiento de la app en el arranque en frío, corrección de errores. Nuevos gráficos en la sección de estadísticas de uso.",
+        "puntos": [
+            {
+                "titulo": "Nuevos gráficos de uso",
+                "texto": "Más gráficos en las estadísticas de uso para ver qué relojes llevas y cuáles se quedan en el cajón.",
+                "funcion": "registro-de-uso-de-relojes"
+            },
+            {
+                "titulo": "Arranca antes",
+                "texto": "La app tarda menos en abrirse y corrige varios errores."
+            }
+        ]
     },
     {
         "version": "v1.3",
         "date": "27 Nov 2026",
-        "description": "Prueba gratuita de 24 h de la analítica y el buscador viendo anuncios. Copia de seguridad mensual con fotos para usuarios gratuitos y aviso cuando toca hacer copia. Copias y restauraciones más fiables, sin pérdida de fotos."
+        "isoDate": "2026-11-27",
+        "description": "Prueba gratuita de 24 h de la analítica y el buscador viendo anuncios. Copia de seguridad mensual con fotos para usuarios gratuitos y aviso cuando toca hacer copia. Copias y restauraciones más fiables, sin pérdida de fotos.",
+        "puntos": [
+            {
+                "titulo": "Copias de seguridad fiables",
+                "texto": "Las copias incluyen siempre todas las fotos y se comprueban antes de sustituir a la anterior. La app te avisa cuando hace tiempo que no haces una.",
+                "funcion": "inventario-de-relojes"
+            },
+            {
+                "titulo": "Una copia gratis cada mes",
+                "texto": "Sin Premium, puedes hacer una copia completa con fotos al mes viendo unos anuncios."
+            },
+            {
+                "titulo": "Prueba la analítica 24 horas",
+                "texto": "Desbloquea la analítica y el buscador durante 24 horas viendo anuncios, una vez por semana."
+            },
+            {
+                "titulo": "Más estable",
+                "texto": "Corregidos los fallos detectados en una revisión completa de la app."
+            }
+        ]
     },
     {
         "version": "v1.3.1",
         "date": "4 Dic 2026",
-        "description": "El calendario de uso y los selectores de fecha, en castellano. Al actualizar, la app muestra sus novedades y, si no has hecho una copia desde la 1.3, te recomienda hacerla. Anuncios adaptados al ancho de la pantalla."
+        "isoDate": "2026-12-04",
+        "description": "El calendario de uso y los selectores de fecha, en castellano. Al actualizar, la app muestra sus novedades y, si no has hecho una copia desde la 1.3, te recomienda hacerla. Anuncios adaptados al ancho de la pantalla.",
+        "puntos": [
+            {
+                "titulo": "Calendario en castellano",
+                "texto": "El calendario de uso y los selectores de fecha muestran los meses y los días en español.",
+                "funcion": "registro-de-uso-de-relojes"
+            },
+            {
+                "titulo": "Novedades al actualizar",
+                "texto": "Al abrir una versión nueva, la app te cuenta lo que ha cambiado. Si no has hecho una copia desde la 1.3, te recomienda hacerla, porque las anteriores podían no incluir todas las fotos."
+            },
+            {
+                "titulo": "Anuncios a la medida de la pantalla",
+                "texto": "El anuncio se adapta al ancho de tu móvil."
+            }
+        ]
     },
     {
         "version": "v1.3.2",
         "date": "17 Dic 2026",
-        "description": "Elige la moneda de los importes: euros, dólares o pesos y otras monedas de Latinoamérica, con el formato de cada país. Con Premium, exporta toda la colección a CSV y vuelve a importarla sin perder datos."
+        "isoDate": "2026-12-17",
+        "description": "Elige la moneda de los importes: euros, dólares o pesos y otras monedas de Latinoamérica, con el formato de cada país. Con Premium, exporta toda la colección a CSV y vuelve a importarla sin perder datos.",
+        "puntos": [
+            {
+                "titulo": "Elige tu moneda",
+                "texto": "Muestra los importes en euros, dólares, pesos u otra moneda de Latinoamérica, con el formato de cada país. Se cambia en Ajustes, es gratis para todos y no convierte los importes que ya tenías."
+            },
+            {
+                "titulo": "Exporta toda tu colección a CSV",
+                "texto": "Con Premium, el CSV incluye todos los datos de cada ficha y se puede volver a importar en la app sin perder nada.",
+                "funcion": "inventario-de-relojes"
+            }
+        ]
     },
     {
         "version": "v1.4",
         "date": "(Próximamente)",
-        "description": "Rediseño de la función de cronometría."
+        "description": "Rediseño de la función de cronometría.",
+        "puntos": [
+            {
+                "titulo": "Cronometría por posiciones",
+                "texto": "Rediseño de la medición de la precisión, con mediciones por posición y por sesión.",
+                "funcion": "cronometria-relojes-automaticos"
+            }
+        ]
     }
 ]

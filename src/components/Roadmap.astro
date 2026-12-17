@@ -1,5 +1,5 @@
 ---
-import changelogData from '../content/changelog.json';
+import { released, versionAnchor, NOVEDADES_PATH } from '../content/changelog';
 import { HDR_THREAD_URL } from '../config';
 
 // Según la hoja de ruta de la app (R-64, R-19, R-23, R-21).
@@ -48,17 +48,20 @@ const proximamente = [
         <a href={HDR_THREAD_URL} target="_blank" rel="noopener" data-position="changelog" class="js-ga-forum-link text-primary hover:text-primary-hover underline underline-offset-4">Propónlo en el hilo del foro</a>.
       </p>
       <div class="space-y-8 relative before:absolute before:left-[7px] before:top-10 before:bottom-0 before:w-[2px] before:bg-border">
-        {[...changelogData].reverse().map((log) => (
+        {released.slice(0, 3).map((log) => (
           <div class="relative pl-8">
             <div class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-border border-2 border-text-muted"></div>
             <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 mb-1">
-              <span class="text-lg font-bold text-text-main">{log.version}</span>
+              <a href={`${NOVEDADES_PATH}#${versionAnchor(log.version)}`} class="text-lg font-bold text-text-main hover:text-primary transition-colors">{log.version}</a>
               <span class="text-sm font-mono text-text-muted">{log.date}</span>
             </div>
             <p class="text-text-muted text-sm">{log.description}</p>
           </div>
         ))}
       </div>
+      <p class="mt-8 pl-8">
+        <a href={NOVEDADES_PATH} class="text-primary hover:text-primary-hover font-bold underline underline-offset-4">Ver todas las novedades</a>
+      </p>
     </div>
 
   </div>
