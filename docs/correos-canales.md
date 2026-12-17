@@ -56,13 +56,15 @@ Hola, Alfredo. Te sigo desde España desde [cuándo / qué vídeo]. Me programé
 
 Lo comprobado: canal hecho desde A Coruña, con reportajes, entrevistas, alguna review y charlas con aficionados, y un vídeo en el que presentan al equipo. Antes de enviar, confirma en ese vídeo el nombre de quien da la cara (un forero lo llama Pablo) y si hablan en singular o en plural.
 
-### Correo
+### Correo (versión definitiva, para enviar el lunes 21/12/2026)
 
 **Asunto:** Un aficionado del norte que se programó una app para su colección
 
-Hola, [Pablo / equipo de Atrapando el Tiempo]:
+Saludo según lo que se vea en el vídeo del equipo: «Hola, Pablo, y hola al resto del equipo:» si se confirma el nombre; si no, el de abajo.
 
-Soy Tony, de Castro Urdiales. Os sigo desde [cuándo] y [algo concreto: el vídeo del equipo, una charla, un reportaje, y por qué]. Me gustan vuestras charlas con aficionados porque cuentan la afición como es: gente normal con relojes que le hacen ilusión.
+Hola, equipo de Atrapando el Tiempo:
+
+Soy Tony, de Castro Urdiales. Os sigo desde que empecé con los relojes, a finales de 2023. El primer vídeo que vi, creo que como muchos, fue el del Invicta: cuando estás empezando y todavía no tienes mucha idea, sabes lo que es un Rolex, y descubrir el Pro Diver de vuestra mano fue lo que necesitaba para dar el primer paso. Y me quedé atrapado por la calidad de vuestros vídeos. Sobre todo me gustan las charlas con aficionados y las revisiones de colecciones, porque cuentan la afición como es: gente normal con relojes que le hacen ilusión.
 
 Yo soy uno de esos aficionados, con una pequeña obsesión añadida. Quería saber qué relojes me ponía de verdad y cuándo le tocaba revisión a cada uno, y a ratos libres acabé programando una app: Caliber Guard, para Android. La usan compañeros de Hablemos de Relojes, que me han ido proponiendo buena parte de lo que tiene.
 
