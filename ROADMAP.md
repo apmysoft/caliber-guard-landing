@@ -9,8 +9,6 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
   En pausa. Mostrar cuántas respuestas tiene el hilo y cuándo se actualizó, y citar comentarios del foro como testimonios, con permiso de sus autores.
 - [ ] R-20 Sinergia con el blog Completa tu Estilo
   Los artículos se publican en Completa tu Estilo, el blog del autor, y las dos webs se enlazan. Ya enlazan las guías con etiqueta de origen; faltan las piezas nuevas.
-- [ ] R-32 Página de novedades con un ancla por versión
-  Página propia con todas las versiones de la app explicadas y enlaces a las páginas de funciones, para enlazarla desde la app. La portada muestra solo las tres últimas. Hecha en local; falta publicarla.
 
 ## Captación
 
@@ -75,6 +73,8 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
   El formulario «Avísame si sale para iPhone» envía las altas al servicio propio de contactos, con comprobación antibots y confirmación por correo. Probado el 16/12/2026 con un alta real confirmada.
 - [x] R-31 Privacidad con Cloudflare y SMTP2GO en lugar de MailerLite
   La política nombra a Cloudflare y SMTP2GO como encargados, explica la confirmación por correo y la comprobación antibots, y ya no menciona MailerLite.
+- [x] R-32 Página de novedades con un ancla por versión
+  Página propia con todas las versiones explicadas, un ancla fija por versión para enlazarla desde la app y enlaces a las páginas de funciones. La portada muestra solo las tres últimas.
 
 <!-- /nexus:indice -->
 
@@ -102,14 +102,6 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
   - sustituir o completar las tarjetas de «Aprende sobre relojes» con las piezas nuevas;
   - enlazar desde cada página de función a su artículo (cronometría a las de revisar y medir; inventario a la de asegurar; registro de uso a la de coste por puesta).
 - **Criterios de hecho:** las cuatro piezas publicadas y enlazadas en los dos sentidos, con etiqueta de origen en ambos.
-
-### R-32 Página de novedades con un ancla por versión
-
-- **Objetivo:** que la app enlace a las novedades de cada versión con una dirección fija, que no dependa del diseño de la portada. También refuerza las páginas por función con enlaces desde cada novedad.
-- **Hecho (18/12/2026):** `src/pages/novedades.astro` lee `src/content/changelog.json`, ahora con fecha ISO y puntos por versión (los de la 1.3.x salen de `assets/novedades.json` de la app). La portada enseña las tres últimas versiones con «Ver todas las novedades», y el pie enlaza a la página. Está en el sitemap.
-- **Enlace para la app:** `https://caliberguard.com/novedades/?utm_source=app&utm_medium=novedades&utm_campaign=v1-3-2#v1-3-2`. El ancla es la versión con guiones (`versionAnchor` en `src/content/changelog.ts`) y no debe cambiar nunca, porque las versiones publicadas de la app la llevan dentro.
-- **Al publicar cada versión:** añadir su entrada en `changelog.json` con `isoDate` y sus puntos, y `funcion` cuando haya página de esa función.
-- **Criterios de hecho:** página publicada y ancla de la 1.3.2 comprobada en caliberguard.com.
 
 ### R-25 Colaboración con canales de relojería en español
 
