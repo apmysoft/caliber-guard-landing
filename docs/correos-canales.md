@@ -1,68 +1,94 @@
-# Correos a canales de relojería (R-25)
+# Contacto con canales de relojería (R-25)
 
-Borradores para proponer una colaboración a canales de relojería en español. Rehechos el 16/12/2026 para la versión 1.3.2, que permite elegir la moneda. Los originales del 27/11/2026 no se guardaron.
+Rehecho el 17/12/2026. El primer contacto ya no es una propuesta comercial: es un aficionado que escribe a otro, con una sola petición pequeña. La oferta para la audiencia solo llega si responden con interés.
 
-Antes de enviar:
+## Cómo hacerlo
 
-- La 1.3.2 tiene que estar ya en producción en Google Play.
-- Confirmar el nombre del autor de Atrapando el Tiempo. Un hilo de Relojes Especiales lo llama Pablo y dice que es de A Coruña.
-- Enviar cada correo desde el correo de contacto del canal (en la pestaña «Más información» de YouTube o en su web).
+### 1. Antes de escribir: que te conozcan de vista (dos o tres semanas, 10 minutos por semana)
+
+- Comenta en uno o dos vídeos recientes de cada canal algo concreto sobre el vídeo: qué te gustó, una pregunta, un reloj tuyo parecido. **Sin mencionar la app ni poner enlaces.**
+- En Atrapando el Tiempo, el vídeo en el que presentan al equipo es buen sitio para empezar, y además te dice a quién dirigirte.
+- Así, cuando llegue tu mensaje, tu nombre no es nuevo, y lo que dices en él («os sigo», «me gustó tal vídeo») es verificable.
+
+### 2. Por dónde escribir
+
+Los dos canales tienen equipo, así que el mensaje lo leerá primero otra persona. Tiene que poder reenviarse tal cual: quién eres en una frase y qué pides en otra.
+
+- **YouTube → pestaña «Más información» → «Ver dirección de correo electrónico».** Solo aparece en el ordenador y pide un captcha; desde el móvil no se ve.
+- **Enlaces de la descripción del canal:** web, formulario o Instagram.
+- **Dando la Hora:** su tienda online (dandolahora.cl) tendrá correo o formulario de contacto. Pide en una línea que se lo hagan llegar a Alfredo.
+- **Instagram por mensaje directo**, si no hay correo. Es lo más habitual con canales en español. Usa la versión corta.
+- Si no encuentras nada, el comentario en un vídeo con «¿hay algún correo donde escribiros?» también funciona.
+
+### 3. Primer mensaje (abajo): corto, sin precios, sin enlace a Google Play y sin pedir que hablen de la app
+
+### 4. Si responden: segundo mensaje con el Premium vitalicio y, si les interesa enseñarla, el mes para su audiencia
+
+### 5. Si no responden en dos semanas: un recordatorio de dos líneas, y nada más hasta la 1.4
+
+Los `[corchetes]` son tuyos: algo real que hayas visto en el canal. Es lo único que distingue el mensaje de uno enviado a cien canales.
 
 ## Dando la Hora (Alfredo García, Chile)
 
-**Asunto:** Una app para coleccionistas de relojes, ahora en pesos chilenos
+Lo comprobado: empezó con una pequeña inversión en relojes Casio, tiene una tienda online de relojes en Chile conocida por traer marcas difíciles de conseguir (como la bielorrusa Electronika), un canal de divulgación de cultura relojera y lanzó El Número Uno, presentado como el primer reloj digital diseñado y fabricado en Latinoamérica.
+
+### Correo
+
+**Asunto:** Desde España, un seguidor con su colección a cuestas
 
 Hola, Alfredo:
 
-Soy Tony, aficionado a los relojes desde España y autor de Caliber Guard, una app Android para llevar la colección: fichas de cada reloj con fotos, revisiones, uso diario, precisión y valor de la colección. Te sigo desde hace tiempo, y la historia de El Número Uno me parece de lo mejor que ha pasado en la relojería en español en los últimos años.
+Soy Tony y te escribo desde España. Llegué al canal por [el vídeo con el que llegaste] y me quedé por [qué te engancha: el tono, los relojes que traéis, cómo explicas…]. Lo de empezar con unos Casio y acabar sacando El Número Uno es de las historias más bonitas que conozco de la relojería en español.
 
-Te escribo ahora porque acabo de publicar una versión que me acerca a tu audiencia. Hasta ahora la app solo trabajaba en euros, y desde esta versión cada usuario elige su moneda en Ajustes: peso chileno, mexicano, argentino, colombiano, dólar y el resto de Latinoamérica, con el formato de cada país. Es gratis para todos.
+Te escribo porque yo empecé con algo mucho más pequeño. No sabía qué relojes me ponía de verdad ni cuánto me había gastado, así que me programé una app para llevar la colección: Caliber Guard, para Android. Esta semana he publicado una versión que deja llevar los importes en pesos chilenos y en el resto de monedas de Latinoamérica, y ha sido la excusa para escribirte.
 
-Te propongo esto, sin compromiso:
-
-- Premium de por vida para ti, para que la pruebes con tu colección sin límites.
-- Si te parece que merece la pena enseñarla, un mes de Premium gratis para tu audiencia y un enlace para la descripción del vídeo.
-
-La app es gratuita, con anuncios y una parte Premium (3,99 € al mes o 29,99 € al año). La hago yo solo en mis ratos libres, así que el feedback de gente que sabe de relojes me sirve muchísimo.
-
-Si te interesa, te explico cómo activar el Premium: son dos minutos.
-
-Enlace a la app: https://play.google.com/store/apps/details?id=com.apmysoft.caliber_guard&referrer=utm_source%3Ddandolahora%26utm_medium%3Dvideo%26utm_campaign%3Dcreadores
-Web: https://caliberguard.com
+No te pido que hables de ella. Si te apetece probarla, te la activo completa y para siempre. Y si no, me encantaría saber qué echaría en falta alguien que ha visto pasar tantos relojes como tú.
 
 Un abrazo desde España,
 Tony
+caliberguard.com
 
-## Atrapando el Tiempo (Pablo, A Coruña)
+### Mensaje directo (Instagram)
 
-**Asunto:** Caliber Guard, una app hecha por un aficionado para la colección
+Hola, Alfredo. Te sigo desde España desde [cuándo / qué vídeo]. Me programé una app Android para llevar mi colección, Caliber Guard, y desde esta semana funciona en pesos chilenos. Si te apetece probarla, te la activo completa para siempre; me encantaría saber tu opinión. Un abrazo, Tony.
 
-Hola, Pablo:
+## Atrapando el Tiempo (A Coruña)
 
-Soy Tony, de Castro Urdiales, aficionado a los relojes y autor de Caliber Guard, una app Android para llevar la colección. Me gustan mucho tus reportajes y tus charlas con aficionados, porque cuentan la afición como es: gente normal con relojes que le hacen ilusión.
+Lo comprobado: canal hecho desde A Coruña, con reportajes, entrevistas, alguna review y charlas con aficionados, y un vídeo en el que presentan al equipo. Antes de enviar, confirma en ese vídeo el nombre de quien da la cara (un forero lo llama Pablo) y si hablan en singular o en plural.
 
-La app nació de eso mismo. Quería saber qué relojes me ponía de verdad, cuándo tocaba revisar cada uno y cuánto valía la colección para el seguro, y acabé programándola. Hoy tiene fichas con fotos, calendario de uso, revisiones, medición de la precisión y valor de la colección. Acabo de publicar una versión que deja elegir la moneda, así que ya sirve también en Latinoamérica. La he ido mejorando con lo que me han pedido en el hilo de Hablemos de Relojes.
+### Correo
 
-Te propongo esto, sin compromiso:
+**Asunto:** Un aficionado del norte que se programó una app para su colección
 
-- Premium de por vida para ti, para que la pruebes con tu colección.
-- Si te parece interesante, un mes de Premium gratis para tu audiencia y un enlace para la descripción.
-- Y si encaja en alguna de tus charlas, estaría encantado de salir a contar cómo un aficionado sin tiempo acaba haciéndose su propia app.
+Hola, [Pablo / equipo de Atrapando el Tiempo]:
 
-La app es gratuita, con anuncios y una parte Premium (3,99 € al mes o 29,99 € al año). La hago yo solo en mis ratos libres.
+Soy Tony, de Castro Urdiales. Os sigo desde [cuándo] y [algo concreto: el vídeo del equipo, una charla, un reportaje, y por qué]. Me gustan vuestras charlas con aficionados porque cuentan la afición como es: gente normal con relojes que le hacen ilusión.
 
-Si te interesa, te explico cómo activar el Premium: son dos minutos.
+Yo soy uno de esos aficionados, con una pequeña obsesión añadida. Quería saber qué relojes me ponía de verdad y cuándo le tocaba revisión a cada uno, y a ratos libres acabé programando una app: Caliber Guard, para Android. La usan compañeros de Hablemos de Relojes, que me han ido proponiendo buena parte de lo que tiene.
 
-Enlace a la app: https://play.google.com/store/apps/details?id=com.apmysoft.caliber_guard&referrer=utm_source%3Datrapandoeltiempo%26utm_medium%3Dvideo%26utm_campaign%3Dcreadores
-Web: https://caliberguard.com
+Si a alguien del equipo le apetece probarla, se la activo completa y para siempre. Y si algún día buscáis a un aficionado con una historia un poco rara para una charla, aquí tenéis uno.
 
 Un saludo,
 Tony
+caliberguard.com
 
-## Si aceptan: cómo activar el Premium vitalicio
+### Mensaje directo (Instagram)
 
-Texto para la respuesta:
+Hola, [nombre]. Soy Tony, de Castro Urdiales, y os sigo desde [cuándo / qué vídeo]. Me programé una app Android para llevar mi colección, Caliber Guard, que usan compañeros de Hablemos de Relojes. Si a alguien del equipo le apetece probarla, se la activo completa para siempre. Un saludo.
 
-> Instala la app desde el enlace. Luego ve a Ajustes, baja hasta el final y pulsa siete veces el texto «CALIBER GUARD v…». Se abre una pantalla con un identificador: cópialo y mándamelo. En cuanto lo active, tendrás Premium. Si algún día reinstalas la app o cambias de móvil, mándame el nuevo.
+## Segundo mensaje, si responden con interés
 
-Con el identificador, el Premium vitalicio se regala desde RevenueCat como derecho promocional.
+> ¡Qué bien que te apetezca! Para activártela: instálala desde este enlace [enlace del canal], ve a Ajustes, baja hasta el final y pulsa siete veces el texto «CALIBER GUARD v…». Se abre una pantalla con un identificador: cópialo y mándamelo, y en un rato la tienes completa. Si algún día reinstalas o cambias de móvil, mándame el nuevo.
+>
+> Y si después de usarla te parece que puede interesar a tu audiencia, tengo un mes de Premium gratis para quien llegue desde el canal. Sin ninguna obligación: con tu opinión ya me ayudas mucho.
+
+Enlaces de cada canal, para medir lo que llega:
+
+- Dando la Hora: https://play.google.com/store/apps/details?id=com.apmysoft.caliber_guard&referrer=utm_source%3Ddandolahora%26utm_medium%3Dvideo%26utm_campaign%3Dcreadores
+- Atrapando el Tiempo: https://play.google.com/store/apps/details?id=com.apmysoft.caliber_guard&referrer=utm_source%3Datrapandoeltiempo%26utm_medium%3Dvideo%26utm_campaign%3Dcreadores
+
+Con el identificador, el Premium vitalicio se regala desde RevenueCat como derecho promocional. El mes para la audiencia, con un código como el que se regaló en el foro, uno por canal.
+
+## Recordatorio, si no responden en dos semanas
+
+> Hola, [nombre]. Te escribí hace un par de semanas sobre Caliber Guard; sé que os llegan muchos mensajes, así que solo lo dejo por aquí por si se perdió. Un saludo y gracias por el canal.

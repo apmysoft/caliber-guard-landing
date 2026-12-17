@@ -106,7 +106,7 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
 - **Objetivo:** llegar a audiencias de aficionados ya formadas sin tener que crear comunidad propia.
 - **Pasos:**
   1. Premium vitalicio se regala desde RevenueCat como derecho promocional, con el identificador del móvil del creador. Para sacarlo: Ajustes → pulsar 7 veces el texto «CALIBER GUARD v…» del final → Pantalla Secreta → copiar el ID. El ID es anónimo y va ligado a la instalación: si el creador reinstala o cambia de móvil, tiene que mandar el nuevo.
-  2. Enviar los borradores de `docs/correos-canales.md` (rehechos el 16/12/2026 para la 1.3.2) por el correo de contacto de cada canal, cuando la 1.3.2 esté en producción. Confirmar antes el nombre del autor de Atrapando el Tiempo (un foro lo llama Pablo, de A Coruña).
+  2. Contacto en dos tiempos según `docs/correos-canales.md` (rehecho el 17/12/2026): dos o tres semanas comentando sus vídeos sin mencionar la app, y luego un primer mensaje corto, sin precios ni enlace a Play, por correo, web o Instagram. Confirmar en el vídeo del equipo de Atrapando el Tiempo a quién dirigirse.
   3. Si aceptan, darles un código de un mes de Premium para su audiencia, como el que se regaló en el foro, y un enlace etiquetado para la descripción del vídeo:
      - Dando la Hora: `https://play.google.com/store/apps/details?id=com.apmysoft.caliber_guard&referrer=utm_source%3Ddandolahora%26utm_medium%3Dvideo%26utm_campaign%3Dcreadores`
      - Atrapando el Tiempo: el mismo con `utm_source%3Datrapandoeltiempo`.
