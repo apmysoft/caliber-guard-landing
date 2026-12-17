@@ -32,15 +32,15 @@ Los `[corchetes]` son tuyos: algo real que hayas visto en el canal. Es lo único
 
 Lo comprobado: empezó con una pequeña inversión en relojes Casio, tiene una tienda online de relojes en Chile conocida por traer marcas difíciles de conseguir (como la bielorrusa Electronika), un canal de divulgación de cultura relojera y lanzó El Número Uno, presentado como el primer reloj digital diseñado y fabricado en Latinoamérica.
 
-### Correo
+### Correo (versión definitiva, para enviar el lunes 21/12/2026)
 
 **Asunto:** Desde España, un seguidor con su colección a cuestas
 
 Hola, Alfredo:
 
-Soy Tony y te escribo desde España. Llegué al canal por [el vídeo con el que llegaste] y me quedé por [qué te engancha: el tono, los relojes que traéis, cómo explicas…]. Lo de empezar con unos Casio y acabar sacando El Número Uno es de las historias más bonitas que conozco de la relojería en español.
+Soy Tony y te escribo desde España. Llegué al canal por el vídeo con el que contabas tu experiencia comprando en eBay y me quedé por cómo cuentas las cosas, con ese toque de humor que hace que hasta lo más técnico se vea de un tirón. Lo de empezar con unos Casio y acabar sacando El Número Uno es de las historias más bonitas que conozco de la relojería en español.
 
-Te escribo porque yo empecé con algo mucho más pequeño. No sabía qué relojes me ponía de verdad ni cuánto me había gastado, así que me programé una app para llevar la colección: Caliber Guard, para Android. Esta semana he publicado una versión que deja llevar los importes en pesos chilenos y en el resto de monedas de Latinoamérica, y ha sido la excusa para escribirte.
+Te escribo porque yo empecé con algo mucho más pequeño. No sabía qué relojes me ponía de verdad ni cuánto me había gastado, así que me programé una app para llevar la colección: Caliber Guard, para Android. Recientemente he publicado una versión que deja llevar los importes en pesos chilenos y en el resto de monedas de Latinoamérica, y ha sido la excusa para escribirte.
 
 No te pido que hables de ella. Si te apetece probarla, te la activo completa y para siempre. Y si no, me encantaría saber qué echaría en falta alguien que ha visto pasar tantos relojes como tú.
 

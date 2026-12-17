@@ -112,6 +112,7 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
      - Atrapando el Tiempo: el mismo con `utm_source%3Datrapandoeltiempo`.
   4. Una sola vez, entre una y dos semanas después, un recordatorio amable si no han respondido.
 - **Dependencias y riesgos:** la audiencia de Dando la Hora es sobre todo latinoamericana. La 1.3.2 deja elegir la moneda (R-71 de la app) y el correo lo usa como gancho; los enlaces de Amazon siguen siendo solo de España (R-72 de la app). La cronometría por posiciones (R-19 de la app, versión 1.4) es la mejor ocasión para una segunda propuesta.
+- **Calendario:** del 17 al 20/12/2026, comentarios en vídeos de los dos canales; lunes 21/12/2026, envío de los correos (el de Alfredo, definitivo en `docs/correos-canales.md`). Recordatorio, si no responden, hacia el 4/1/2027.
 - **Criterios de hecho:** mensajes enviados a los dos canales y respuesta (o falta de ella) apuntada aquí.
 
 ### R-28 Presentar la app en el foro Relojes Especiales
