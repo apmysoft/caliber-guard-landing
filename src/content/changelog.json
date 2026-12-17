@@ -46,8 +46,8 @@
     },
     {
         "version": "v1.3.2",
-        "date": "(Próximamente)",
-        "description": "Elige la moneda de los importes, con las de Latinoamérica. Exportación de toda la colección a CSV, lista para volver a importarla."
+        "date": "17 Dic 2026",
+        "description": "Elige la moneda de los importes: euros, dólares o pesos y otras monedas de Latinoamérica, con el formato de cada país. Con Premium, exporta toda la colección a CSV y vuelve a importarla sin perder datos."
     },
     {
         "version": "v1.4",
