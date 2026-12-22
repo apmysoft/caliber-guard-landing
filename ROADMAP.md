@@ -77,6 +77,8 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
   Página propia con todas las versiones explicadas, un ancla fija por versión para enlazarla desde la app y enlaces a las páginas de funciones. La portada muestra solo las tres últimas.
 - [x] R-33 Aviso claro en la lista de iPhone cuando Contact Hub no responde
   Si el servicio no responde en 15 segundos, el formulario avisa de que los datos no se han enviado y señala como causa probable el bloqueo de IP de LaLiga. Hay avisos distintos para un fallo del servidor y para la falta de conexión.
+- [x] R-34 Aviso en la lista de iPhone cuando no carga la comprobación antibots
+  Si la comprobación de seguridad no carga en 15 segundos, el formulario avisa de que los datos no se han enviado y señala como causas posibles el bloqueo de IP de LaLiga o un bloqueador de anuncios. Se puede reintentar sin recargar la página.
 <!-- /nexus:indice -->
 
 ## Detalle de lo pendiente

@@ -124,12 +124,29 @@
   const DEFAULT_MESSAGE = 'No se pudo completar el alta. Inténtalo de nuevo en unos minutos.';
 
   // Turnstile solo se carga cuando alguien abre el formulario: así el resto
-  // de visitas no conecta con Cloudflare ni paga su peso.
-  let turnstileLoaded = false;
+  // de visitas no conecta con Cloudflare ni paga su peso. Si la carga falla o se
+  // queda colgada, se avisa y se puede reintentar sin recargar la página.
+  const TURNSTILE_WAIT_MESSAGE = 'Espera a que se complete la comprobación de seguridad.';
+  const TURNSTILE_BLOCKED_MESSAGE =
+    'No se ha podido cargar la comprobación de seguridad y tus datos no se han enviado. Puede deberse al bloqueo indiscriminado de direcciones IP que LaLiga aplica en algunos operadores durante los partidos, o a un bloqueador de anuncios. Inténtalo más tarde, desde otra conexión o desactivando el bloqueador.';
+  let turnstileScript: HTMLScriptElement | null = null;
   function loadTurnstile() {
-    if (turnstileLoaded) return;
-    turnstileLoaded = true;
+    if (turnstileScript || window.turnstile) return;
     const script = document.createElement('script');
+    turnstileScript = script;
+    const fail = () => {
+      clearTimeout(timer);
+      if (turnstileScript !== script) return;
+      turnstileScript = null;
+      script.remove();
+      showError(navigator.onLine ? TURNSTILE_BLOCKED_MESSAGE : OFFLINE_MESSAGE);
+    };
+    const timer = setTimeout(fail, REQUEST_TIMEOUT_MS);
+    script.addEventListener('error', fail);
+    script.addEventListener('load', () => {
+      clearTimeout(timer);
+      hideError(); // el aviso de espera o de un intento anterior ya no vale
+    });
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
     script.async = true;
     script.defer = true;
@@ -148,6 +165,10 @@
     errorMsg.classList.remove('hidden');
   }
 
+  function hideError() {
+    errorMsg?.classList.add('hidden');
+  }
+
   function errorMessage(err: unknown) {
     // fetch falla con TypeError si no hay red y con TimeoutError si vence el plazo
     const name = err instanceof Error ? err.name : '';
@@ -162,6 +183,7 @@
   document.querySelectorAll('.js-open-ios-waitlist').forEach(btn => {
     btn.addEventListener('click', () => {
       modal?.showModal();
+      if (!window.turnstile) hideError();
       loadTurnstile();
       // @ts-ignore
       if (typeof gtag !== 'undefined') {
@@ -193,14 +215,16 @@
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    errorMsg?.classList.add('hidden');
+    hideError();
 
     const data = new FormData(form);
     const email = String(data.get('email') ?? '').trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showError(MESSAGES.invalid_email!);
     if (!data.get('novedades')) return showError(MESSAGES.missing_required_purpose!);
     if (!data.get('cf-turnstile-response')) {
-      return showError('Espera a que se complete la comprobación de seguridad.');
+      showError(TURNSTILE_WAIT_MESSAGE);
+      loadTurnstile(); // solo hace algo si la carga anterior falló
+      return;
     }
 
     submitBtn?.setAttribute('disabled', 'true');
