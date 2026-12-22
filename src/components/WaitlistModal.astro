@@ -113,6 +113,14 @@
     consent_version_mismatch: 'Esta página está desactualizada. Recárgala e inténtalo de nuevo.',
     rate_limited: 'Ahora mismo hay demasiadas solicitudes. Inténtalo de nuevo en unos minutos.',
   };
+  // La petición no ha tenido respuesta, o la ha tenido con un 5xx (decisión del
+  // 20/12/2026 en docs/decisiones.md de Contact Hub)
+  const REQUEST_TIMEOUT_MS = 15_000;
+  const UNREACHABLE_MESSAGE =
+    'No hemos podido contactar con el servicio de inscripción y tus datos no se han enviado. La causa más probable es el bloqueo indiscriminado de direcciones IP que LaLiga aplica en algunos operadores durante los partidos, que también corta webs que no tienen nada que ver con el fútbol. Inténtalo cuando termine el partido o desde otra conexión, como los datos móviles de otro operador.';
+  const SERVER_ERROR_MESSAGE =
+    'El servicio de inscripción tiene un problema temporal y tus datos no se han enviado. Inténtalo de nuevo dentro de un rato.';
+  const OFFLINE_MESSAGE = 'Parece que no tienes conexión a internet. Tus datos no se han enviado.';
   const DEFAULT_MESSAGE = 'No se pudo completar el alta. Inténtalo de nuevo en unos minutos.';
 
   // Turnstile solo se carga cuando alguien abre el formulario: así el resto
@@ -138,6 +146,17 @@
     if (!errorMsg) return;
     errorMsg.textContent = message;
     errorMsg.classList.remove('hidden');
+  }
+
+  function errorMessage(err: unknown) {
+    // fetch falla con TypeError si no hay red y con TimeoutError si vence el plazo
+    const name = err instanceof Error ? err.name : '';
+    if (name === 'TypeError' || name === 'TimeoutError') {
+      return navigator.onLine ? UNREACHABLE_MESSAGE : OFFLINE_MESSAGE;
+    }
+    const code = err instanceof Error ? err.message : '';
+    if (code === 'server_error') return SERVER_ERROR_MESSAGE;
+    return MESSAGES[code] ?? DEFAULT_MESSAGE;
   }
 
   document.querySelectorAll('.js-open-ios-waitlist').forEach(btn => {
@@ -191,6 +210,8 @@
     try {
       const res = await fetch(`${form.dataset.api}/v1/subscribe`, {
         method: 'POST',
+        // Safari anterior a 16 no tiene AbortSignal.timeout: allí se envía sin plazo
+        signal: AbortSignal.timeout?.(REQUEST_TIMEOUT_MS),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           form_id: form.dataset.formId,
@@ -202,7 +223,11 @@
           website: data.get('website') ?? '',
         }),
       });
-      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (res.status >= 500) throw new Error('server_error');
+      const body = (await res.json().catch((err) => {
+        if (err instanceof SyntaxError) return {};
+        throw err; // la conexión se ha cortado a mitad de la respuesta
+      })) as { ok?: boolean; error?: string };
       if (!res.ok || !body.ok) throw new Error(body.error ?? 'http');
 
       form.classList.add('hidden');
@@ -219,7 +244,7 @@
     } catch (err) {
       const code = err instanceof Error ? err.message : '';
       if (!MESSAGES[code]) console.error('Submission error:', err);
-      showError(MESSAGES[code] ?? DEFAULT_MESSAGE);
+      showError(errorMessage(err));
       window.turnstile?.reset();
       resetButton();
     }

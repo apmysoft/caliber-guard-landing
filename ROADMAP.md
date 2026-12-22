@@ -19,11 +19,6 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
 - [ ] R-29 Segunda ronda de canales y podcasts con la 1.4
   Cuando salga la cronometría por posiciones, contactar con Horas y Minutos, El Relojero Aficionado y los podcasts El Podcast de Klokker y Tiempo y Estilo, con lo aprendido en la primera ronda.
 
-## Disponibilidad
-
-- [ ] R-33 Aviso claro en la lista de iPhone cuando Contact Hub no responde
-  Si Contact Hub no responde, el formulario avisa en unos segundos de que los datos no se han enviado y señala como causa probable el bloqueo de IP de LaLiga, en lugar de quedarse esperando y dar un error genérico.
-
 ## Completadas
 
 - [x] R-1 Landing con presentación, funciones, planes y blog
@@ -80,7 +75,8 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
   La política nombra a Cloudflare y SMTP2GO como encargados, explica la confirmación por correo y la comprobación antibots, y ya no menciona MailerLite.
 - [x] R-32 Página de novedades con un ancla por versión
   Página propia con todas las versiones explicadas, un ancla fija por versión para enlazarla desde la app y enlaces a las páginas de funciones. La portada muestra solo las tres últimas.
-
+- [x] R-33 Aviso claro en la lista de iPhone cuando Contact Hub no responde
+  Si el servicio no responde en 15 segundos, el formulario avisa de que los datos no se han enviado y señala como causa probable el bloqueo de IP de LaLiga. Hay avisos distintos para un fallo del servidor y para la falta de conexión.
 <!-- /nexus:indice -->
 
 ## Detalle de lo pendiente
@@ -140,20 +136,3 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
 - **Podcasts:** El Podcast de Klokker (semanal, centrado en quien lleva el reloj) y Tiempo y Estilo (iVoox). Proponer una entrevista sobre el aficionado que se programa su propia app.
 - **Mismo regalo y medición que R-25:** Premium vitalicio desde RevenueCat, un mes para la audiencia y un enlace etiquetado por canal.
 - **Criterios de hecho:** contactos enviados y respuestas apuntadas aquí.
-
-### R-33 Aviso claro en la lista de iPhone cuando Contact Hub no responde
-
-- **Objetivo:** que quien se apunta a la lista de iPhone durante un corte de api.apmy.es sepa en segundos que no se ha enviado, por qué y qué hacer.
-- **Alcance:** `src/components/WaitlistModal.astro`. La web está en GitHub Pages, así que puede cargar aunque api.apmy.es esté bloqueada. Comprobar de paso si el DNS de caliberguard.com tiene el proxy de Cloudflare activado: si lo tiene, la web caería con el bloqueo igual que la API.
-- **Comportamiento** (decisión del 20/12/2026 en `../apmy-contact-hub/docs/decisiones.md`; Contact Hub R-11):
-  - `fetch` con `signal: AbortSignal.timeout(15000)`. Hoy no tiene tiempo máximo y el botón se queda en «Enviando…» hasta que el navegador se rinde.
-  - Sin respuesta (`TypeError` de red o `TimeoutError`): texto A si `navigator.onLine` es verdadero y texto C si es falso.
-  - Respuesta 5xx: texto B. La petición ha llegado, así que no es un bloqueo.
-  - Errores 400 y 429: los mensajes actuales, sin cambios.
-  - Siempre: `turnstile.reset()` y el botón vuelve a estar activo.
-- **Textos (aprobados por el propietario el 20/12/2026):**
-  - A, sin respuesta: «No hemos podido contactar con el servicio de inscripción y tus datos no se han enviado. La causa más probable es el bloqueo indiscriminado de direcciones IP que LaLiga aplica en algunos operadores durante los partidos, que también corta webs que no tienen nada que ver con el fútbol. Inténtalo cuando termine el partido o desde otra conexión, como los datos móviles de otro operador.»
-  - B, error 5xx: «El servicio de inscripción tiene un problema temporal y tus datos no se han enviado. Inténtalo de nuevo dentro de un rato.»
-  - C, sin conexión: «Parece que no tienes conexión a internet. Tus datos no se han enviado.»
-- **Prueba:** bloquear la petición a `api.apmy.es` en las herramientas de desarrollo del navegador (texto A), activar el modo sin conexión (texto C) y simular un 5xx, por ejemplo apuntando `data-api` a un `wrangler dev` que falle (texto B). Repetirla durante un partido si coincide.
-- **Hecho cuando:** el formulario muestra los tres textos en las pruebas y sigue funcionando con normalidad.
