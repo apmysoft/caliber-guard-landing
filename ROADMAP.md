@@ -3,6 +3,13 @@
 Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Está hecha con Astro y se publica en Cloudflare Pages en cada cambio de la rama principal. Presenta la app, sus planes gratuito y Premium, el blog y el registro de cambios de cada versión publicada en Google Play.
 
 <!-- nexus:indice -->
+## Contenido
+
+- [ ] R-35 Política de privacidad al día con la 1.3.4 de la app
+  La app pide permiso para enviar datos de uso y de errores, y la política aún no lo cuenta. Hay que explicarlo y nombrar los servicios que faltan, Crashlytics y Remote Config. Debe estar publicada antes que la 1.3.4.
+- [ ] R-36 Novedades de la 1.3.4 en la web
+  La página de novedades termina en la 1.3.2, y la app 1.3.4 enlaza a ella con «Ver todas las novedades». Añadir la 1.3.4 el día en que salga en Google Play, con los cambios de la 1.3.3, que no llegó a publicarse.
+
 ## SEO y conversión
 
 - [ ] R-19 Actividad del hilo y opiniones de foreros en la web
@@ -84,6 +91,24 @@ Web pública de Caliber Guard, la app Android para coleccionistas de relojes. Es
 ## Detalle de lo pendiente
 
 > Las tareas R-7 a R-17 salen de la auditoría SEO y de copywriting del 27/11/2026.
+
+### R-35 Política de privacidad al día con la 1.3.4 de la app
+
+- **Plazo:** antes de publicar la 1.3.4 en Google Play, prevista para el 25/12/2026. Es la parte web de la R-81 de la app; el formulario «Seguridad de los datos» de Play Console se queda allí.
+- **`src/pages/privacy.astro`, «Analíticas de Uso» (apartado 3)**, texto propuesto: «Solo si nos das permiso, la Aplicación envía datos de uso (funciones utilizadas) a Google Analytics for Firebase y avisos de errores a Firebase Crashlytics. Te lo preguntamos al abrirla y puedes cambiarlo cuando quieras en Ajustes > Privacidad. No enviamos tus fotos, tus precios ni los textos que escribes. Base jurídica: tu consentimiento».
+- **Servicios de terceros (apartado 3):** añadir Firebase Crashlytics y Firebase Remote Config. Remote Config descarga la configuración de la app y usa un identificador de instalación.
+- **Información del dispositivo (2.4) y base jurídica (6):** hoy hablan de «analítica básica» sin mencionar el permiso; tienen que decir lo mismo que el texto nuevo.
+- **Preguntas frecuentes:** revisar «¿Qué datos recoge la app?» en `src/content/faq.ts`, que también va a los datos estructurados.
+- **Fecha:** cambiar «Última actualización».
+- **Hecho cuando** la política publicada, la pregunta frecuente y el formulario de Play dicen lo mismo que hace la app. Es un borrador técnico, no asesoramiento legal: lo revisa el usuario antes de publicarlo.
+
+### R-36 Novedades de la 1.3.4 en la web
+
+- **Qué hacer:** una entrada en `src/content/changelog.json`, entre la 1.3.2 y la 1.4, siguiendo «Novedades de cada versión» del README. Los textos se pueden tomar de `assets/novedades.json` de la app (rama `version-1.3.4`).
+- **La 1.3.3 no lleva entrada propia:** quedó solo en prueba interna y los usuarios pasan de la 1.3.2 a la 1.3.4 (dato del usuario, 24/12/2026). Su novedad («Más ligera y al día») se cuenta como un punto más de la 1.3.4.
+- **Fecha:** la de publicación de la 1.3.4 en Google Play.
+- **Orden:** la política (R-35) va antes que la publicación; esta tarea, el mismo día. Una versión sin `isoDate` sale como próxima, no como publicada.
+- **Hecho cuando** `/novedades/#v1-3-4` lleva a la entrada de la 1.3.4 y la portada la muestra entre las tres últimas.
 
 ### R-19 Actividad del hilo y opiniones de foreros en la web
 
